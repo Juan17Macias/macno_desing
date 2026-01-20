@@ -1,0 +1,195 @@
+.contact {
+    background: var(--color-white);
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--color-black);
+    margin-bottom: var(--spacing-md);
+}
+
+.subtitle {
+    font-size: var(--font-size-xl);
+    color: var(--color-medium-gray);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--spacing-3xl);
+}
+
+/* Contact Info */
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.infoCard {
+    padding: var(--spacing-lg);
+    background: var(--color-cream);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base) var(--ease-out);
+}
+
+.infoCard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.infoCard h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-black);
+    margin-bottom: var(--spacing-xs);
+}
+
+.infoCard p {
+    font-size: var(--font-size-base);
+    color: var(--color-charcoal);
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+}
+
+.infoCard a {
+    color: var(--color-terracota);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.infoCard a:hover {
+    color: var(--color-bronze);
+    text-decoration: underline;
+}
+
+/* Social Media */
+.social h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-black);
+    margin-bottom: var(--spacing-md);
+}
+
+.socialLinks {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.socialLinks a {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-white);
+    border-radius: var(--radius-full);
+    color: var(--color-charcoal);
+    transition: all var(--transition-base) var(--ease-out);
+    box-shadow: var(--shadow-sm);
+}
+
+.socialLinks a:hover {
+    background: var(--color-terracota);
+    color: var(--color-white);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Form */
+.formContainer {
+    background: var(--color-light-gray);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-lg);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+}
+
+.formRow {
+    margin-bottom: var(--spacing-lg);
+}
+
+.selectWrapper {
+    position: relative;
+}
+
+.select {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-sm);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    color: var(--color-black);
+    background: var(--color-white);
+    border: none;
+    border-bottom: 2px solid var(--color-light-gray);
+    border-radius: 0;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--transition-base);
+    appearance: none;
+}
+
+.select:focus {
+    border-bottom-color: var(--color-terracota);
+}
+
+/* Floating WhatsApp Button */
+.whatsappButton {
+    position: fixed;
+    bottom: calc(var(--spacing-xl) + 80px);
+    right: var(--spacing-xl);
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    box-shadow: var(--shadow-xl);
+    z-index: var(--z-fixed);
+    transition: all var(--transition-base) var(--ease-out);
+    animation: pulse 2s infinite;
+}
+
+.whatsappButton:hover {
+    background: #20BA5A;
+    transform: scale(1.1);
+    box-shadow: var(--shadow-2xl);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-2xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .formContainer {
+        padding: var(--spacing-lg);
+    }
+
+    .whatsappButton {
+        bottom: calc(var(--spacing-lg) + 80px);
+        right: var(--spacing-lg);
+        width: 56px;
+        height: 56px;
+    }
+}
