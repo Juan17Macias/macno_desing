@@ -1,12 +1,14 @@
 import React from 'react';
 import styles from './Services.module.css';
 import ServiceCard from './ServiceCard';
+import WaveDivider from '../UI/WaveDivider';
+import { Armchair, Hammer, Sparkles } from 'lucide-react';
 
 const services = [
     {
         id: 1,
         title: 'Asesoría en Diseño de Interiores',
-        icon: '🛋️',
+        icon: <Armchair size={48} strokeWidth={1.5} />,
         description: 'Convertimos tus ideas en espacios con alma',
         image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80',
         benefits: [
@@ -19,7 +21,7 @@ const services = [
     {
         id: 2,
         title: 'Refacción de Muebles',
-        icon: '🔨',
+        icon: <Hammer size={48} strokeWidth={1.5} />,
         description: 'Tus muebles tienen historia, nosotros les damos un nuevo capítulo',
         image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80',
         benefits: [
@@ -32,7 +34,7 @@ const services = [
     {
         id: 3,
         title: 'Muebles Nuevos',
-        icon: '✨',
+        icon: <Sparkles size={48} strokeWidth={1.5} />,
         description: 'Cada pieza nace con una visión: transformar espacios',
         image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80',
         benefits: [
@@ -67,6 +69,6 @@ export default function Services() {
                     ))}
                 </div>
             </div>
-        </section>
+        </section >
     );
 }

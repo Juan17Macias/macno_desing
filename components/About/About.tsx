@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './About.module.css';
-import { animateCounter } from '@/lib/animations';
+import { animateCounter, setupScrollAnimations } from '@/lib/animations';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function About() {
     const [hasAnimated, setHasAnimated] = useState(false);
@@ -32,24 +33,104 @@ export default function About() {
 
         if (sectionRef.current) {
             observer.observe(sectionRef.current);
+            // Initialize scroll animations for this section
+            const revealObserver = setupScrollAnimations(sectionRef.current);
+            return () => {
+                observer.disconnect();
+                revealObserver?.disconnect();
+            };
         }
 
         return () => observer.disconnect();
     }, [hasAnimated]);
 
+
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+    const images = [
+        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80",
+        "https://images.unsplash.com/photo-1616486338812-3dadae4b4f9d?w=800&q=80",
+        "https://images.unsplash.com/photo-1616137466211-f939a420be84?w=800&q=80",
+        "https://images.unsplash.com/photo-1616594039964-40891a90c3d9?w=800&q=80",
+        "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=800&q=80",
+        "https://images.unsplash.com/photo-1616594039964-40891a90c3d9?w=800&q=80",
+        "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=800&q=80"
+    ];
+
+    const nextImage = () => {
+        setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    };
+
+    const prevImage = () => {
+        setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+    };
+
+    const goToImage = (index: number) => {
+        setCurrentImageIndex(index);
+    };
+
+    useEffect(() => {
+        let interval: NodeJS.Timeout;
+        if (isAutoPlaying) {
+            interval = setInterval(() => {
+                nextImage();
+            }, 5000);
+        }
+        return () => clearInterval(interval);
+    }, [isAutoPlaying]);
+
     return (
         <section id="about" ref={sectionRef} className={`${styles.about} section`}>
             <div className="container">
                 <div className={styles.grid}>
-                    {/* Image Side */}
-                    <div className={styles.imageContainer}>
-                        <div className={styles.imageWrapper}>
+                    {/* Carousel Side */}
+                    <div
+                        className={styles.carouselContainer}
+                        onMouseEnter={() => setIsAutoPlaying(false)}
+                        onMouseLeave={() => setIsAutoPlaying(true)}
+                    >
+                        <div className={styles.mainImageWrapper}>
                             <img
-                                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80"
-                                alt="Macno Design Interior"
-                                className={styles.image}
+                                src={images[currentImageIndex]}
+                                alt={`Macno Design Interior ${currentImageIndex + 1}`}
+                                className={styles.mainImage}
+                                key={currentImageIndex} // Force re-render for animation
                             />
-                            <div className={styles.imageOverlay}></div>
+
+                            {/* Navigation Buttons */}
+                            <button
+                                onClick={(e) => { e.stopPropagation(); prevImage(); }}
+                                className={`${styles.navButton} ${styles.prevButton}`}
+                                aria-label="Previous image"
+                            >
+                                <ChevronLeft size={28} strokeWidth={2.5} />
+                            </button>
+                            <button
+                                onClick={(e) => { e.stopPropagation(); nextImage(); }}
+                                className={`${styles.navButton} ${styles.nextButton}`}
+                                aria-label="Next image"
+                            >
+                                <ChevronRight size={28} strokeWidth={2.5} />
+                            </button>
+                        </div>
+
+                        {/* Thumbnails */}
+                        <div className={styles.thumbnailsContainer}>
+                            {images.map((img, index) => (
+                                <button
+                                    key={index}
+                                    onClick={() => goToImage(index)}
+                                    className={`${styles.thumbnailBtn} ${index === currentImageIndex ? styles.active : ''}`}
+                                    aria-label={`View image ${index + 1}`}
+                                >
+                                    <img
+                                        src={img}
+                                        alt={`Thumbnail ${index + 1}`}
+                                        className={styles.thumbnailImg}
+                                    />
+                                </button>
+                            ))}
                         </div>
                     </div>
 
@@ -101,6 +182,6 @@ export default function About() {
                     </div>
                 </div>
             </div>
-        </section>
+        </section >
     );
 }

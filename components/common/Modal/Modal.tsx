@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import styles from './Modal.module.css';
+import { X } from 'lucide-react';
 
 interface ModalProps {
     isOpen: boolean;
@@ -54,14 +55,7 @@ export default function Modal({
                     <div className={styles.header}>
                         <h3 className={styles.title}>{title}</h3>
                         <button className={styles.closeButton} onClick={onClose}>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <path
-                                    d="M18 6L6 18M6 6l12 12"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                />
-                            </svg>
+                            <X size={24} />
                         </button>
                     </div>
                 )}

@@ -5,6 +5,7 @@ import styles from './Cart.module.css';
 import { CartItem as CartItemType } from '@/context/CartContext';
 import { useCart } from '@/context/CartContext';
 import { formatCurrency } from '@/lib/utils';
+import { Trash2 } from 'lucide-react';
 
 interface CartItemProps {
     item: CartItemType;
@@ -60,15 +61,7 @@ export default function CartItem({ item }: CartItemProps) {
                     </div>
 
                     <button className={styles.removeButton} onClick={handleRemove}>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
+                        <Trash2 size={18} />
                     </button>
                 </div>
             </div>

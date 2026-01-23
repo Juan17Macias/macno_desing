@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import styles from './Contact.module.css';
 import Input from '../common/Input/Input';
 import Button from '../common/Button/Button';
+import { Instagram, Facebook, MessageCircle, MapPin, Phone, Mail, Clock, Check } from 'lucide-react';
 
 export default function Contact() {
     const [formData, setFormData] = useState({
@@ -41,85 +42,48 @@ export default function Contact() {
         <section id="contact" className={`${styles.contact} section`}>
             <div className="container">
                 <div className={styles.header}>
+                    <span className={`${styles.badge} scroll-reveal`}>Hablemos</span>
                     <h2 className={`${styles.title} scroll-reveal`}>
-                        Contáctanos
+                        ¿Listo para transformar tu espacio?
                     </h2>
                     <p className={`${styles.subtitle} scroll-reveal`}>
-                        Estamos listos para transformar tu espacio
+                        Cuéntanos tu proyecto y hagámoslo realidad juntos
                     </p>
                 </div>
 
-                <div className={styles.grid}>
-                    {/* Contact Info */}
-                    <div className={styles.info}>
-                        <div className={`${styles.infoCard} scroll-reveal`}>
-                            <div className={styles.icon}>📍</div>
-                            <h3>Ubicación</h3>
-                            <p>Calle 76 No. 52-48<br />Bogotá, Colombia</p>
+                <div className={styles.mainGrid}>
+                    {/* Formulario Principal - Lado Izquierdo */}
+                    <div className={`${styles.formSection} scroll-reveal`}>
+                        <div className={styles.formHeader}>
+                            <h3>Envíanos un mensaje</h3>
+                            <p>Responderemos en menos de 24 horas</p>
                         </div>
 
-                        <div className={`${styles.infoCard} scroll-reveal stagger-1`}>
-                            <div className={styles.icon}>📞</div>
-                            <h3>Teléfono / WhatsApp</h3>
-                            <p>
-                                <a href="tel:+573192435682">+57 319 243 5682</a>
-                            </p>
-                        </div>
+                        <form className={styles.form} onSubmit={handleSubmit}>
+                            <div className={styles.formGrid}>
+                                <div className={styles.formGroup}>
+                                    <Input
+                                        label="Nombre Completo"
+                                        name="name"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
 
-                        <div className={`${styles.infoCard} scroll-reveal stagger-2`}>
-                            <div className={styles.icon}>✉️</div>
-                            <h3>Email</h3>
-                            <p>
-                                <a href="mailto:Macnodesign@gmail.com">Macnodesign@gmail.com</a>
-                            </p>
-                        </div>
-
-                        <div className={`${styles.infoCard} scroll-reveal stagger-3`}>
-                            <div className={styles.icon}>🕐</div>
-                            <h3>Horarios</h3>
-                            <p>
-                                Lun-Vie: 8am - 6pm<br />
-                                Sábado: 9am - 2pm
-                            </p>
-                        </div>
-
-                        {/* Social Media */}
-                        <div className={`${styles.social} scroll-reveal stagger-4`}>
-                            <h3>Síguenos</h3>
-                            <div className={styles.socialLinks}>
-                                <a href="#" aria-label="Instagram">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                                    </svg>
-                                </a>
-                                <a href="#" aria-label="Pinterest">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
-                                    </svg>
-                                </a>
-                                <a href="#" aria-label="Facebook">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Contact Form */}
-                    <div className={styles.formContainer}>
-                        <form className={`${styles.form} scroll-reveal`} onSubmit={handleSubmit}>
-                            <div className={styles.formRow}>
-                                <Input
-                                    label="Nombre Completo"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    required
-                                />
+                                <div className={styles.formGroup}>
+                                    <Input
+                                        label="Teléfono"
+                                        name="phone"
+                                        type="tel"
+                                        value={formData.phone}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
                             </div>
 
-                            <div className={styles.formRow}>
+                            <div className={styles.formGroup}>
                                 <Input
                                     label="Email"
                                     name="email"
@@ -130,18 +94,8 @@ export default function Contact() {
                                 />
                             </div>
 
-                            <div className={styles.formRow}>
-                                <Input
-                                    label="Teléfono"
-                                    name="phone"
-                                    type="tel"
-                                    value={formData.phone}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-
-                            <div className={styles.formRow}>
+                            <div className={styles.formGroup}>
+                                <label className={styles.label}>Servicio de Interés</label>
                                 <div className={styles.selectWrapper}>
                                     <select
                                         name="service"
@@ -150,7 +104,7 @@ export default function Contact() {
                                         required
                                         className={styles.select}
                                     >
-                                        <option value="">Servicio de Interés</option>
+                                        <option value="">Selecciona una opción</option>
                                         <option value="asesoria">Asesoría en Diseño</option>
                                         <option value="refaccion">Refacción de Muebles</option>
                                         <option value="muebles">Muebles Nuevos</option>
@@ -159,12 +113,12 @@ export default function Contact() {
                                 </div>
                             </div>
 
-                            <div className={styles.formRow}>
+                            <div className={styles.formGroup}>
                                 <Input
-                                    label="Mensaje"
+                                    label="Cuéntanos sobre tu proyecto"
                                     name="message"
                                     multiline
-                                    rows={5}
+                                    rows={4}
                                     value={formData.message}
                                     onChange={handleChange}
                                     required
@@ -178,9 +132,101 @@ export default function Contact() {
                                 fullWidth
                                 loading={isSubmitting}
                             >
-                                {submitted ? '✓ Mensaje Enviado' : 'Enviar Consulta'}
+                                {submitted ? (
+                                    <>
+                                        <Check size={20} />
+                                        Mensaje Enviado
+                                    </>
+                                ) : (
+                                    <>
+                                        <Mail size={20} />
+                                        Enviar Consulta
+                                    </>
+                                )}
                             </Button>
                         </form>
+                    </div>
+
+                    {/* Información de Contacto - Lado Derecho */}
+                    <div className={styles.infoSection}>
+                        {/* Tarjeta de Contacto Directo */}
+                        <div className={`${styles.directContact} scroll-reveal stagger-1`}>
+                            <div className={styles.directContactHeader}>
+                                <div className={styles.directContactIcon}>
+                                    <MessageCircle size={32} />
+                                </div>
+                                <div>
+                                    <h3>Contacto Directo</h3>
+                                    <p>Estamos disponibles para ti</p>
+                                </div>
+                            </div>
+
+                            <div className={styles.contactMethods}>
+                                <a 
+                                    href="https://wa.me/573192435682" 
+                                    className={styles.contactMethod}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <div className={styles.methodIcon}>
+                                        <Phone size={24} />
+                                    </div>
+                                    <div className={styles.methodInfo}>
+                                        <span className={styles.methodLabel}>WhatsApp</span>
+                                        <span className={styles.methodValue}>+57 319 243 5682</span>
+                                    </div>
+                                </a>
+
+                                <a 
+                                    href="mailto:Macnodesign@gmail.com" 
+                                    className={styles.contactMethod}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <div className={styles.methodIcon}>
+                                        <Mail size={24} />
+                                    </div>
+                                    <div className={styles.methodInfo}>
+                                        <span className={styles.methodLabel}>Email</span>
+                                        <span className={styles.methodValue}>Macnodesign@gmail.com</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* Información Adicional */}
+                        <div className={`${styles.infoCards} scroll-reveal stagger-2`}>
+                            <div className={styles.miniCard}>
+                                <MapPin size={28} />
+                                <div>
+                                    <h4>Ubicación</h4>
+                                    <p>Calle 76 No. 52-48<br />Bogotá, Colombia</p>
+                                </div>
+                            </div>
+
+                            <div className={styles.miniCard}>
+                                <Clock size={28} />
+                                <div>
+                                    <h4>Horarios</h4>
+                                    <p>Lun-Vie: 8am - 6pm<br />Sábado: 9am - 2pm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Redes Sociales */}
+                        <div className={`${styles.socialSection} scroll-reveal stagger-3`}>
+                            <h4>Síguenos en redes</h4>
+                            <div className={styles.socialLinks}>
+                                <a href="#" aria-label="Instagram" className={styles.socialLink}>
+                                    <Instagram size={20} />
+                                    <span>Instagram</span>
+                                </a>
+                                <a href="#" aria-label="Facebook" className={styles.socialLink}>
+                                    <Facebook size={20} />
+                                    <span>Facebook</span>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

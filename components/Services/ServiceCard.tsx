@@ -6,7 +6,7 @@ import styles from './Services.module.css';
 interface Service {
     id: number;
     title: string;
-    icon: string;
+    icon: React.ReactNode;
     description: string;
     image: string;
     benefits: string[];

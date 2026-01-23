@@ -5,6 +5,7 @@ import styles from './Products.module.css';
 import { Product } from '@/lib/products';
 import { useCart } from '@/context/CartContext';
 import { formatCurrency } from '@/lib/utils';
+import { Star, Eye, ShoppingCart, Check } from 'lucide-react';
 
 interface ProductCardProps {
     product: Product;
@@ -38,63 +39,87 @@ export default function ProductCard({ product, index, onQuickView }: ProductCard
         <div
             className={`${styles.card} scroll-reveal`}
             style={{ animationDelay: `${index * 100}ms` }}
-            onMouseEnter={() => {
-                if (product.images.length > 1) {
-                    setCurrentImageIndex(1);
-                }
-            }}
-            onMouseLeave={() => setCurrentImageIndex(0)}
+            onClick={onQuickView}
         >
-            {/* Image */}
-            <div className={styles.imageContainer}>
-                <img
-                    src={product.images[currentImageIndex]}
-                    alt={product.name}
-                    className={styles.productImage}
-                />
+            {/* Image Container with Hover Effects */}
+            <div 
+                className={styles.imageContainer}
+                onMouseEnter={() => {
+                    if (product.images.length > 1) {
+                        setCurrentImageIndex(1);
+                    }
+                }}
+                onMouseLeave={() => setCurrentImageIndex(0)}
+            >
+                <div className={styles.imageWrapper}>
+                    <img
+                        src={product.images[currentImageIndex]}
+                        alt={product.name}
+                        className={styles.productImage}
+                    />
+                    <div className={styles.imageOverlay}></div>
+                </div>
 
                 {product.featured && (
-                    <span className={styles.badge}>Destacado</span>
+                    <div className={styles.badge}>
+                        <Star size={12} fill="currentColor" />
+                        Destacado
+                    </div>
                 )}
 
-                <div className={styles.overlay}>
-                    <button className={styles.quickViewButton} onClick={onQuickView}>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                            />
-                        </svg>
-                        Ver Detalles
+                {/* Quick Action Buttons */}
+                <div className={styles.quickActions}>
+                    <button 
+                        className={styles.iconButton} 
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onQuickView();
+                        }}
+                        title="Vista rápida"
+                    >
+                        <Eye size={20} />
                     </button>
                 </div>
             </div>
 
-            {/* Info */}
-            <div className={styles.cardInfo}>
-                <div className={styles.category}>{product.category}</div>
+            {/* Card Content */}
+            <div className={styles.cardContent}>
+                <div className={styles.cardHeader}>
+                    <span className={styles.category}>{product.category}</span>
+                    {product.color && (
+                        <div className={styles.colorIndicator}>
+                            <span className={styles.colorDot}></span>
+                        </div>
+                    )}
+                </div>
+
                 <h3 className={styles.productName}>{product.name}</h3>
 
                 {product.color && (
-                    <div className={styles.colorInfo}>
-                        <span className={styles.colorDot}></span>
-                        {product.color}
-                    </div>
+                    <p className={styles.colorText}>{product.color}</p>
                 )}
 
-                <div className={styles.priceRow}>
-                    <span className={styles.price}>{formatCurrency(product.price)}</span>
-                </div>
+                <div className={styles.cardFooter}>
+                    <div className={styles.priceSection}>
+                        <span className={styles.priceLabel}>Precio</span>
+                        <span className={styles.price}>{formatCurrency(product.price)}</span>
+                    </div>
 
-                <button
-                    className={`${styles.addButton} ${isAdding ? styles.adding : ''}`}
-                    onClick={handleAddToCart}
-                    disabled={isAdding}
-                >
-                    {isAdding ? '✓ Agregado' : '+ Agregar'}
-                </button>
+                    <button
+                        className={`${styles.addButton} ${isAdding ? styles.adding : ''}`}
+                        onClick={handleAddToCart}
+                        disabled={isAdding}
+                    >
+                        {isAdding ? (
+                            <Check size={18} strokeWidth={3} />
+                        ) : (
+                            <>
+                                <ShoppingCart size={18} />
+                                <span>Agregar</span>
+                            </>
+                        )}
+                    </button>
+                </div>
             </div>
         </div>
     );

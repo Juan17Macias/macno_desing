@@ -5,6 +5,7 @@ import styles from './ProductModal.module.css';
 import { Product } from '@/lib/products';
 import { useCart } from '@/context/CartContext';
 import { formatCurrency } from '@/lib/utils';
+import { X, ChevronLeft, ChevronRight, ShoppingCart, Check } from 'lucide-react';
 
 interface ProductModalProps {
     product: Product;
@@ -71,9 +72,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
         <div className={styles.overlay} onClick={handleBackdropClick}>
             <div className={styles.modal}>
                 <button className={styles.closeButton} onClick={onClose} aria-label="Cerrar">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M18 6L6 18M6 6l12 12" />
-                    </svg>
+                    <X size={24} />
                 </button>
 
                 <div className={styles.content}>
@@ -89,14 +88,10 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
                             {product.images.length > 1 && (
                                 <>
                                     <button className={`${styles.navButton} ${styles.prevButton}`} onClick={prevImage}>
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                            <path d="M15 19l-7-7 7-7" />
-                                        </svg>
+                                        <ChevronLeft size={24} strokeWidth={2.5} />
                                     </button>
                                     <button className={`${styles.navButton} ${styles.nextButton}`} onClick={nextImage}>
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                            <path d="M9 5l7 7-7 7" />
-                                        </svg>
+                                        <ChevronRight size={24} strokeWidth={2.5} />
                                     </button>
                                 </>
                             )}
@@ -165,14 +160,13 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
                             >
                                 {isAdding ? (
                                     <>
-                                        <span>✓ Agregado al Carrito</span>
+                                        <Check size={20} strokeWidth={2.5} />
+                                        <span>Agregado al Carrito</span>
                                     </>
                                 ) : (
                                     <>
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                            <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                                        </svg>
-                                        Agregar al Carrito
+                                        <ShoppingCart size={20} />
+                                        <span>Agregar al Carrito</span>
                                     </>
                                 )}
                             </button>

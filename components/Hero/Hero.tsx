@@ -36,11 +36,11 @@ export default function Hero() {
     }, []);
 
     const handleScrollDown = () => {
-        scrollToElement('about', 80);
+        scrollToElement('about', 0);
     };
 
     const handleCTA = () => {
-        scrollToElement('contact', 80);
+        scrollToElement('contact', - 5);
     };
 
     return (
